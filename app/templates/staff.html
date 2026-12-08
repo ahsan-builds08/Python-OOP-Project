@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}<h2>Check a bus pass</h2>
+<form method="post" class="card"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<label>This bus' route<select name="bus_route_id">{% for r in routes %}<option value="{{ r.id }}" {{ 'selected' if request.form.get('bus_route_id')==r.id|string }}>{{ r.name }}</option>{% endfor %}</select></label>
+<label>Pass code<input name="code" required value="{{ request.form.get('code','') }}"></label><button>Check</button></form>
+{% if result %}<div class="card {{ 'okbox' if result.valid else 'badbox' }}"><h3>{{ 'VALID' if result.valid else 'REJECTED' }}</h3><p>{{ result.reason }}</p>
+{% if result.valid %}<p>{{ result.student }} ({{ result.roll }}) · {{ result.route }}</p>{% endif %}</div>{% endif %}
+<h3>Report a student riding without a valid pass</h3>
+<form method="post" action="{{ url_for('main.staff_report') }}" class="card"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<label>Roll number / name<input name="roll" required></label>
+<label>Bus route<select name="bus_route_id">{% for r in routes %}<option value="{{ r.id }}">{{ r.name }}</option>{% endfor %}</select></label>
+<label>Note<input name="note"></label><button>Submit report</button></form>{% endblock %}

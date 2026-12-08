@@ -1,0 +1,12 @@
+{% from "_art.html" import bus, skyline %}
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAST Transport Fee</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body class="{% block bodyclass %}{% endblock %}">
+{% if g.user %}<header><a class="brand" href="/">{{ bus('bus-xs') }}<span>FAST Transport</span></a><nav>
+{% if g.user.role=='student' %}<a href="{{ url_for('main.student') }}">Dashboard</a><a href="{{ url_for('main.history') }}">History</a>{% endif %}
+{% if g.user.role=='office' %}<a href="{{ url_for('main.office') }}">Routes &amp; fees</a><a href="{{ url_for('main.office_students') }}">Students</a><a href="{{ url_for('main.office_payments') }}">Payments</a><a href="{{ url_for('main.office_reports') }}">Reports</a>{% endif %}
+{% if g.user.role=='staff' %}<a href="{{ url_for('main.staff') }}">Check pass</a>{% endif %}
+<form method="post" action="{{ url_for('main.logout') }}" class="inline"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="ghost">Log out · {{ g.user.login_id }}</button></form></nav></header>{% endif %}
+{% block shell %}<main>{% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}{% block body %}{% endblock %}</main>{% endblock %}
+</body></html>

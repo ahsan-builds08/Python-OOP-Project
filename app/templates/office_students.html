@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}<h2>Route-wise paid / unpaid</h2>
+<table><tr><th>Route</th><th>Roll no</th><th>Name</th><th>Stop</th><th>Status</th><th>Paid</th></tr>
+{% for r in rows %}<tr><td>{{ r.route }}</td><td>{{ r.login_id }}</td><td>{{ r.name }}</td><td>{{ r.stop }}</td><td class="{{ 'ok' if r.status=='PAID' else 'bad' }}">{{ 'PAID' if r.status=='PAID' else 'UNPAID' }}</td><td>{{ r.paid_fee|rs }}</td></tr>{% else %}<tr><td colspan="6">No enrolments yet.</td></tr>{% endfor %}</table>{% endblock %}

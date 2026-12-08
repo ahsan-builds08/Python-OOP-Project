@@ -1,0 +1,10 @@
+Load test: 200 students, 50 concurrent, total 41.8 s
+Successful payments: 200 / 200
+Gateway charges: 200 (must equal successful payments)
+Active passes: 200
+step         median      p95      max
+register      2535ms    6725ms   14119ms
+login         2506ms    6486ms   15345ms
+route          212ms    3362ms   12456ms
+checkout       173ms    2951ms   14538ms
+pay            303ms    9752ms   19340ms

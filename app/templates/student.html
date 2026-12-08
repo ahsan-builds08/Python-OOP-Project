@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% from "_art.html" import bus %}{% block body %}
+<section class="hero">
+  <div><h1>Salaam, {{ g.user.name.split()[0] }}</h1>
+  <p>{{ sem }} transport fee is due on <b>{{ due }}</b>.</p>
+  {% if enr and enr.status=='PAID' %}<span class="chip good">Fee paid for this semester</span>{% elif late_now %}<span class="chip bad">Late fee today: {{ late_now|rs }}</span>{% else %}<span class="chip good">No late fee yet</span>{% endif %}</div>
+  <div class="hero-art">{{ bus('bus-md') }}<div class="road mini"></div></div>
+</section>
+<div class="tiles">
+  <div class="tile"><small>Fee status</small><b class="{{ 'ok' if enr and enr.status=='PAID' else 'bad' }}">{{ 'Paid' if enr and enr.status=='PAID' else ('Waiting for payment' if enr else 'No route chosen') }}</b></div>
+  <div class="tile"><small>Your route</small><b>{{ enr.route_name if enr else '-' }}</b></div>
+  <div class="tile"><small>Pickup stop</small><b>{{ enr.stop_name if enr else '-' }}</b></div>
+  <div class="tile"><small>Semester fee</small><b>{{ enr.route_fee|rs if enr else '-' }}</b></div>
+</div>
+{% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+{% if enr and enr.status=='SELECTED' %}<form method="post" action="{{ url_for('main.checkout') }}" class="cta"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><span>Route picked. One step left.</span><button class="primary">Pay now</button></form>{% endif %}
+{% for p in openp %}<div class="card row"><span>Payment #{{ p.id }} ({{ p.kind }}) is <b>{{ p.status }}</b> · {{ p.amount|rs }}</span><a class="btn" href="{{ url_for('main.pay_page', pid=p.id) }}">Open</a></div>{% endfor %}
+{% if ps %}<div class="ticket"><div class="t-main"><small>Digital bus pass</small><h2>{{ ps.route_name }}</h2>
+<p>{{ g.user.name }} · {{ g.user.login_id }}</p><p class="sub">Valid until {{ ps.expires_on }}</p></div>
+<div class="t-stub"><small>Show this code to bus staff</small><code>{{ code }}</code></div></div>{% endif %}
+<h2 class="sec">{{ 'Change route' if enr and enr.status=='PAID' else 'Pick your route' }}</h2>
+{% if enr and enr.status=='PAID' %}<p class="sub">Switching pays only the fee difference (or refunds it). Your old pass stops working.</p>{% endif %}
+<div class="routes">{% for r in routes %}
+<form method="post" action="{{ url_for('main.student_route') }}" class="route {{ 'current' if enr and enr.route_id==r.id }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="route_id" value="{{ r.id }}">
+  <svg viewBox="0 0 200 30" class="rline" aria-hidden="true"><line x1="10" y1="15" x2="190" y2="15"/><circle cx="10" cy="15" r="5"/><circle cx="100" cy="15" r="5"/><circle cx="190" cy="15" r="7" class="end"/></svg>
+  <h3>{{ r.name }}</h3><p class="price">{{ r.fee|rs }}</p>
+  <label>Pickup stop<select name="stop_id">{% for s in stops[r.id] %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></label>
+  <button class="primary wide">{{ 'Your route · change stop' if enr and enr.route_id==r.id else 'Choose this route' }}</button></form>{% endfor %}</div>
+{% endblock %}

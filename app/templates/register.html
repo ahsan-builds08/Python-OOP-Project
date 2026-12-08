@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block bodyclass %}auth{% endblock %}
+{% block shell %}
+<div class="stars"></div>
+<div class="scene">{{ skyline() }}<div class="road"></div><div class="drive">{{ bus('bus-lg') }}</div></div>
+<section class="auth-wrap"><div class="auth-card">
+  <div class="logo">{{ bus('bus-sm') }}</div>
+  <h1>Get your bus pass</h1><p class="sub">Sign up once, pay online every semester.</p>
+  {% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+  <form method="post"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label>Roll number<input name="roll" required placeholder="23K-0001"></label>
+    <label>Full name<input name="name" required></label>
+    <label>Password (8+ characters)<input type="password" name="password" required minlength="8"></label>
+    <button class="primary wide">Sign up</button></form>
+  <p class="sub">Already have an account? <a href="{{ url_for('main.login') }}">Log in</a></p>
+</div></section>{% endblock %}

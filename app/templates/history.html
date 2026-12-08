@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<h2>Payment history</h2>
+<table><tr><th>#</th><th>Date</th><th>Route</th><th>Type</th><th>Amount</th><th>Status</th><th>Receipt</th></tr>
+{% for p in rows %}<tr><td>{{ p.id }}</td><td>{{ p.created_at }}</td><td>{{ p.route_name }}</td><td>{{ p.kind }}</td><td>{{ p.amount|rs }}</td><td>{{ p.status }}</td>
+<td>{% if p.receipt_no %}<a href="{{ url_for('main.receipt', pid=p.id) }}">{{ p.receipt_no }}</a>{% endif %}</td></tr>{% else %}<tr><td colspan="7">No payments yet.</td></tr>{% endfor %}</table>{% endblock %}

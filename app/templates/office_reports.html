@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}<h2>Semester report</h2>
+<div class="card"><p>Net collection: <b>{{ r.net|rs }}</b> · Late fees collected: {{ r.late|rs }} · Refunded: {{ r.refunded|rs }} · Paid students: {{ r.paid_students }}</p></div>
+<h3>Collection by route</h3><table><tr><th>Route</th><th>Collected</th><th>Students</th></tr>{% for b in r.by_route %}<tr><td>{{ b.name }}</td><td>{{ b.total|rs }}</td><td>{{ b.students }}</td></tr>{% endfor %}</table>
+<h3>{{ 'Defaulters (due date passed)' if r.past_due else 'Not yet paid (due date not passed)' }}</h3>
+<table><tr><th>Roll no</th><th>Name</th><th>Status</th></tr>{% for d in r.defaulters %}<tr><td>{{ d.login_id }}</td><td>{{ d.name }}</td><td>{{ d.status }}</td></tr>{% else %}<tr><td colspan="3">None</td></tr>{% endfor %}</table>
+<h3>Riding without a valid pass (bus staff reports)</h3>
+<table><tr><th>Date</th><th>Student</th><th>Route</th><th>Note</th><th>By</th></tr>{% for v in viol %}<tr><td>{{ v.created_at }}</td><td>{{ v.roll_text }}</td><td>{{ v.route_name or '' }}</td><td>{{ v.note }}</td><td>{{ v.reported_by }}</td></tr>{% else %}<tr><td colspan="5">None</td></tr>{% endfor %}</table>{% endblock %}

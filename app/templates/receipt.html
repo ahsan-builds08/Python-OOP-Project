@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<div class="card"><h2>E-receipt {{ p.receipt_no }}</h2>
+<p>Student: {{ g.user.name }} ({{ g.user.login_id }})<br>Route: {{ route.name }} · stop {{ stop.name }}<br>Semester: {{ p.semester }}<br>Date: {{ p.created_at }}</p>
+<table><tr><td>Fee</td><td>{{ p.base_fee|rs }}</td></tr><tr><td>Late fee</td><td>{{ p.late_fee|rs }}</td></tr><tr><th>Total</th><th>{{ p.amount|rs }}</th></tr></table>
+<p>Status: <b>{{ p.status }}</b></p><p><a href="{{ url_for('main.student') }}">View bus pass</a></p></div>{% endblock %}

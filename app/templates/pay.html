@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}<h2>Payment #{{ p.id }}</h2>
+<div class="card"><p>{{ route.name }} ({{ 'route change - fee difference' if p.kind=='change' else 'semester fee' }})</p>
+<table><tr><td>Fee</td><td>{{ p.base_fee|rs }}</td></tr><tr><td>Late fee</td><td>{{ p.late_fee|rs }}</td></tr><tr><th>Total (locked)</th><th>{{ p.amount|rs }}</th></tr></table>
+<p>Status: <b>{{ p.status }}</b></p>{% if p.note %}<p class="note">{{ p.note }}</p>{% endif %}</div>
+{% if p.status=='CREATED' %}<form method="post" class="card" onsubmit="this.querySelector('button').disabled=true"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+{% if sandbox %}<label>Sandbox: simulate gateway<select name="mode"><option value="ok">Normal success</option><option value="timeout">Timeout after money is deducted</option><option value="decline">Card declined</option></select></label>{% endif %}
+<button>Pay {{ p.amount|rs }}</button></form>
+{% elif p.status in ('PENDING_CONFIRMATION','PROCESSING') %}<p>We are confirming this payment with the bank. <b>Do not pay again</b> - you will not be charged twice.</p>
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="action" value="refresh"><button>Check status</button></form>
+{% elif p.status=='FAILED' %}<p class="bad">Payment failed. <a href="{{ url_for('main.student') }}">Go back</a> and try again.</p>{% endif %}
+{% endblock %}

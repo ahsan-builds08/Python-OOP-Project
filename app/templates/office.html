@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}<h2>Routes, fees and rules</h2>
+<form method="post" action="{{ url_for('main.office_settings') }}" class="card"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<h3>Due date and late-fee rule ({{ st.semester }})</h3>
+<label>Due date<input type="date" name="due_date" value="{{ st.due_date }}"></label>
+<label>Semester end (pass expiry)<input type="date" name="semester_end" value="{{ st.semester_end }}"></label>
+<label>Late fee per day (Rs.)<input type="number" min="0" name="late_fee_per_day" value="{{ st.late_fee_per_day }}"></label>
+<label>Late fee cap (Rs.)<input type="number" min="0" name="late_fee_cap" value="{{ st.late_fee_cap }}"></label><button>Save</button></form>
+{% for r in routes %}<div class="card"><form method="post" action="{{ url_for('main.office_route') }}" class="row"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<input type="hidden" name="id" value="{{ r.id }}"><input name="name" value="{{ r.name }}"><input type="number" min="0" name="fee" value="{{ r.fee }}">
+<label><input type="checkbox" name="active" {{ 'checked' if r.active }}> active</label><button>Update</button></form>
+<p>Stops: {% for s in stops[r.id] %}{{ s.name }}{{ ', ' if not loop.last }}{% endfor %}</p>
+<form method="post" action="{{ url_for('main.office_stop') }}" class="row"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="route_id" value="{{ r.id }}"><input name="name" placeholder="New stop"><button>Add stop</button></form></div>{% endfor %}
+<form method="post" action="{{ url_for('main.office_route') }}" class="card row"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input name="name" placeholder="New route name" required><input type="number" min="0" name="fee" placeholder="Fee" required><input type="hidden" name="active" value="1"><button>Add route</button></form>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<h2>Payments</h2>
+<table><tr><th>#</th><th>Student</th><th>Type</th><th>Amount</th><th>Status</th><th>Receipt</th><th>Verified</th><th>Actions</th></tr>
+{% for p in rows %}<tr><td>{{ p.id }}</td><td>{{ p.login_id }}</td><td>{{ p.kind }}</td><td>{{ p.amount|rs }}</td><td>{{ p.status }}</td><td>{{ p.receipt_no or '' }}</td><td>{{ p.verified_by or '' }}</td><td>
+{% for a, show in [('verify', p.status=='SUCCESS' and not p.verified_by), ('refund', p.status=='SUCCESS' and p.amount>0), ('reconcile', p.status in ('PENDING_CONFIRMATION','PROCESSING'))] %}{% if show %}
+<form method="post" class="inline" action="{{ url_for('main.office_payment_action', pid=p.id, action=a) }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button>{{ a }}</button></form>{% endif %}{% endfor %}</td></tr>{% endfor %}</table>{% endblock %}
