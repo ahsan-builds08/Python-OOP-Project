@@ -27,8 +27,8 @@ Python 3, Flask 3, SQLite (WAL mode), Jinja2 templates, pytest.
 ### Installation
 
 ```bash
-git clone https://github.com/<your-username>/<your-repo>.git
-cd <your-repo>
+git clone https://github.com/k255731-crypto/Python-OOP-Project.git
+cd Python-OOP-Project
 
 python -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
